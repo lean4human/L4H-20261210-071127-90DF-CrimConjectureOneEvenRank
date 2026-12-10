@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071127-90DF-CrimConjectureOneEvenRank",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonempty integer partition $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$ with $\\lambda_1\\ge\\cdots\\ge\\lambda_r\\ge 1$, if $\\lambda$ is a losing position in CRIM, then its Dyson rank $|r-\\lambda_1|$ is even.",
+          "title": "Every losing CRIM position has even Dyson rank (Conjecture 1)",
+          "value": "The conjecture would show that odd Dyson rank rules out losing positions for partitions of any positive size."
+        },
+        "zh": {
+          "statement": "对任意非空整数分拆 $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$，其中 $\\lambda_1\\ge\\cdots\\ge\\lambda_r\\ge 1$，若 $\\lambda$ 是 CRIM 的必败局面，则它的 Dyson 秩 $|r-\\lambda_1|$ 为偶数。",
+          "title": "CRIM 必败局面的 Dyson 秩为偶数（猜想 1）",
+          "value": "猜想若成立，任意正整数的分拆只要 Dyson 秩为奇数，就可判定为必胜局面。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ina Bašić",
+          "Eric Gottlieb",
+          "Matjaž Krnc"
+        ],
+        "locator": "§5, Conjecture 1, printed and PDF p. 17. “Every P-position is of even rank.”",
+        "path": "README.md",
+        "prior_credit": "Bašić, Gottlieb and Krnc pose the conjecture in §5. They report the necessary condition for partitions of size at most $50$ and for several families. The later TrureTuring classification of positions with exactly four parts implies the condition on that domain because its losing positions have even $\\lambda_1$ and $r=4$.",
+        "revision": "505d63ce75b8ea8070a3b3e61dd438c28d99d2dc",
+        "sha256": "1faed28c73de65e76333c918700f2b8cba2b39279365f514b92311262ad8cdcb"
+      },
+      "state": "preparing",
+      "target_digest": "840dc48e41a7befa9543b90da146843d95663bde5ad86a29f77dad142df63105"
+    }
+  }
 }
