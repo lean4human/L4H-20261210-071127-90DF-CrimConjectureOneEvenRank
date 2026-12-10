@@ -24,6 +24,30 @@
           "value": "猜想若成立，任意正整数的分拆只要 Dyson 秩为奇数，就可判定为必胜局面。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper’s rank formula uses a first part. The theorem uses nonempty input, while the evaluator includes the empty terminal follower with value zero. The rank of a nonempty partition may be zero and is then even.",
+        "correspondence": {
+          "conclusion": "The absolute difference of the number of rows and the first part is even. Section 5 gives odd staircases as counterexamples to the converse.",
+          "correspondence": "The list guard gives precisely the stated partitions. Row deletion and deletion by double conjugation determine the moves, mex gives the normal-play value, and Nat.dist computes the absolute difference for the evenness test.",
+          "definitions": "Section 2.1 defines a partition by its positive nonincreasing parts and rank by the absolute row-count and first-part difference. Sections 2.3 and 3 specify normal play and the row or column deletions.",
+          "hypotheses": "The input is any nonempty positive nonincreasing integer partition. Its normal-play CRIM Sprague–Grundy value is zero.",
+          "reviewer": "site-review-oZzpsAJ3KYdlQeMQm8elML-FbAOeN6C1zncQza523wU",
+          "scope": "Conjecture 1 ranges over all positive sizes and all part counts. Question 1 on p. 17 asks for a classification with exactly four parts, and Question 2 on p. 18 asks for Sprague–Grundy values of few-part partitions.",
+          "source_statement": "Bašić, Gottlieb and Krnc, arXiv:2606.16828v1, §5, printed and PDF p. 17, Conjecture 1 reads “Every P-position is of even rank.”"
+        },
+        "dependencies": "The target imports Mathlib and uses its lists, finite sets, natural distance, parity and well-founded recursion. The local move-decrease argument justifies recursion. The four-part upstream classification gives a scoped consequence of independent interest.",
+        "domains": "A list of natural numbers encodes the rows in order. Positivity and Pairwise with the later entry at most the earlier entry give precisely nonincreasing positive integer parts. The length and the head give the two rank parameters.",
+        "evidence": {
+          "audit_sha256": "84aaba67553d6aa8770cce3913748d68b1b256f47aaf990be3cb4c399cc30d3a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a7e98bafeb663fd62b53fbb37fcd0eb99a79f527792382bb1f3ccd6ad62dc41"
+        },
+        "nonvacuity": "The partition [2, 2] meets the guard and is losing by Proposition 10 on pp. 8–9. Deleting one row or column leaves a single row or a single column, both winning, so the losing premise has a nonempty instance.",
+        "preparer": "site-publication-505d63ce75b8ea8070a3b3e61dd438c28d99d2dc",
+        "reviewer": "site-review-oZzpsAJ3KYdlQeMQm8elML-FbAOeN6C1zncQza523wU",
+        "source_sha256": "1faed28c73de65e76333c918700f2b8cba2b39279365f514b92311262ad8cdcb",
+        "target_digest": "840dc48e41a7befa9543b90da146843d95663bde5ad86a29f77dad142df63105"
+      },
       "source": {
         "authors": [
           "Ina Bašić",
@@ -36,7 +60,7 @@
         "revision": "505d63ce75b8ea8070a3b3e61dd438c28d99d2dc",
         "sha256": "1faed28c73de65e76333c918700f2b8cba2b39279365f514b92311262ad8cdcb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "840dc48e41a7befa9543b90da146843d95663bde5ad86a29f77dad142df63105"
     }
   }

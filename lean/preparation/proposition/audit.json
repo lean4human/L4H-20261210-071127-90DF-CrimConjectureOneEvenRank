@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal consecutive parts are allowed by b ≤ a. The empty partition has no first part in the source rank formula.",
+      "clause": "partition-domain",
+      "conclusion": "Under the guard the head is the largest part, so its use in the rank formula agrees with the partition notation in §2.1.",
+      "definitions": "Section 2.1 defines a partition by positive nonincreasing parts. Pairwise uses b ≤ a for a preceding part a and a later part b.",
+      "dependencies": "The domain uses Mathlib lists, natural order and Pairwise. Transitivity of ≤ relates ordered pairs to the adjacent inequalities in the source.",
+      "hypotheses": "The list guard requires p ≠ [], 1 ≤ n for every entry n, and Pairwise order. It places no upper bound on parts, length or sum.",
+      "nonvacuity": "Both [1] and [2, 2] meet the list guard. The latter also lies in the losing class given by Proposition 10.",
+      "quantifiers": "The target ranges over every list whose length is at least one and checks each part and each pair in their list order.",
+      "scope_and_credit": "The domain follows Bašić, Gottlieb and Krnc, §2.1, p. 4, and covers the unbounded partition range of their §5 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting the last row or column can yield the empty list. Filtering zero heights keeps the resulting partition free of zero parts.",
+      "clause": "crim-moves",
+      "conclusion": "The concatenation gives direct row deletions and column deletions implemented by conjugating, removing a row, and conjugating back.",
+      "definitions": "crimRowMoves removes each positive row in turn. crimHeight counts rows reaching a zero-based column and crimConjugate lists the positive column heights.",
+      "dependencies": "On partitions conjugation reflects the Young diagram and preserves cell count. Deleting a positive row strictly reduces the sum, which also gives column descent.",
+      "hypotheses": "For a valid positive nonincreasing input each selected row exists. Every occupied column lies below p.sum and therefore occurs in the conjugate enumeration.",
+      "nonvacuity": "The legal successors of [2, 2] are [2] and [1, 1]. Row and column deletion both occur even though choices within one type may repeat a successor.",
+      "quantifiers": "Section 3 permits deletion at every row index and every column index. The Lean construction enumerates both sets of options.",
+      "scope_and_credit": "The moves come from §3, p. 8, of the paper. Target.lean credits the adapted TrureTuring evaluator at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty terminal follower has no moves and mex of the empty set is zero, which agrees with the normal-play convention.",
+      "clause": "normal-play",
+      "conclusion": "By the normal-play Sprague–Grundy rule value zero means the next player loses under optimal play. This is the source’s P-position condition.",
+      "definitions": "Section 2.3 describes normal play and mex. crimGrundy takes the least excluded nonnegative follower value by recursion on the total cell count.",
+      "dependencies": "crimMoveDecreases supplies the strict descent for the well-founded recursion. Among the first s.card + 1 naturals some value is absent from s, so the finite minimum computes mex.",
+      "hypotheses": "The normal-play losing premise is exactly crimGrundy p = 0. The target binds this premise after the positive-partition guard.",
+      "nonvacuity": "Proposition 10 includes the nonempty position [2, 2]. Its followers [2] and [1, 1] are winning, so its follower values omit zero.",
+      "quantifiers": "At each position the evaluator uses the values of all legal followers. It forms their finite set, so repeated moves to one value have the same effect.",
+      "scope_and_credit": "The play convention is from §2.3, p. 6, and the legal options are from §3, p. 8. The registered claim uses normal-play values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-list branch returns zero for the total Lean function. Its value is outside the range in which the source rank formula uses a first part.",
+      "clause": "dyson-rank",
+      "conclusion": "The parity predicate Even applies to the full absolute difference. Nat.dist preserves the size of the difference when the first part exceeds the row count.",
+      "definitions": "Section 2.1 defines the rank as the absolute difference of row count and the first part. Nat.dist computes that absolute difference on natural arguments.",
+      "dependencies": "List.length provides r, the list head provides the width, and Mathlib Nat.dist and Even express absolute difference and parity.",
+      "hypotheses": "The nonempty guard ensures that the a :: xs branch supplies a first part. The rank computation applies on that domain regardless of the Grundy value.",
+      "nonvacuity": "For [2, 2] the row count and first part are both two, giving rank zero and satisfying the evenness conclusion at a losing position.",
+      "quantifiers": "For each list satisfying the domain guard, the length counts all rows and the unique list head is the first and largest part.",
+      "scope_and_credit": "The absolute-value convention comes directly from Bašić, Gottlieb and Krnc, §2.1, p. 4, and is used by their §5 Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty position is available to the game recursion. Every position quantified subject to the guard has a first part, including single-row positions.",
+      "clause": "even-rank-implication",
+      "conclusion": "The target has the paper’s necessary-condition direction from losing to even rank. The source gives odd staircases as evidence against the reverse direction.",
+      "definitions": "The three target components represent the source’s domain, the zero normal-play Grundy value, and the even absolute row and column count difference.",
+      "dependencies": "The claim uses the local partition predicate, Grundy evaluator and Nat.dist rank. The paper’s computations and the fixed four-part result concern restricted domains.",
+      "hypotheses": "The antecedents are a positive nonincreasing nonempty list and Grundy value zero for CRIM. Size 50 and particular families are bounds on evidence reported by the paper.",
+      "nonvacuity": "The source gives losing two-part partitions with even largest part, including [2, 2], so the losing hypothesis restricts a nonempty class.",
+      "quantifiers": "The universal quantifier applies to every positive nonempty partition, including all row counts and sizes for which the paper defines the rank.",
+      "scope_and_credit": "Bašić, Gottlieb and Krnc pose Conjecture 1 on p. 17. TrureTuring’s CrimFourPartClassification.result settles the separate four-part classification and gives the parity consequence for four parts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a7e98bafeb663fd62b53fbb37fcd0eb99a79f527792382bb1f3ccd6ad62dc41",
+  "repository": "lean4human/L4H-20261210-071127-90DF-CrimConjectureOneEvenRank",
+  "reviewer_operation": "site-review-oZzpsAJ3KYdlQeMQm8elML-FbAOeN6C1zncQza523wU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract on p. 1 and Conjecture 1 on p. 17 express the same universal necessary condition. The frozen README gives the partition domain, the row and column moves, normal-play loss and the absolute rank formula. Sections 2.1, 2.3 and 3 fix every definition used, and the frozen target makes each part explicit. The empty terminal is a legal follower, and the target applies where the paper defines the first-part rank. The checks up to size 50, the restricted families and the four-part classification supply partial evidence while the quantified implication itself retains the full domain. Question 1 on p. 17 and Question 2 on p. 18 ask for distinct results.",
+  "source_digest": "1faed28c73de65e76333c918700f2b8cba2b39279365f514b92311262ad8cdcb",
+  "target_id": "proposition"
+}
