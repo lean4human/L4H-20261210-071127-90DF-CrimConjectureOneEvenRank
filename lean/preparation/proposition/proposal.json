@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonempty integer partition $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$ with $\\lambda_1\\ge\\cdots\\ge\\lambda_r\\ge 1$",
+      "id": "partition-domain",
+      "lean_fragment": "private def crimPositivePartition (p : crimPosition) : Prop :=\n  p ≠ [] ∧ (∀ n ∈ p, 1 ≤ n) ∧ p.Pairwise (fun a b => b ≤ a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A move deletes any one row or column and closes the gap. Equivalently, to delete a column, take the conjugate partition, delete one row, and take the conjugate again.",
+      "id": "crim-moves",
+      "lean_fragment": "private def crimMoves (p : crimPosition) : List crimPosition :=\n  crimRowMoves p ++ (crimRowMoves (crimConjugate p)).map crimConjugate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under normal play, a player with no legal move loses, and a $P$-position is a position with Sprague–Grundy value $0$.",
+      "id": "normal-play",
+      "lean_fragment": "private def crimGrundy : crimPosition → ℕ :=\n  (measure List.sum).wf.fix fun p rec =>\n    crimMex ((crimMoves p).attach.map\n      (fun q => rec q.val (crimMoveDecreases p q.val q.property))).toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its Dyson rank $|r-\\lambda_1|$ is even.",
+      "id": "dyson-rank",
+      "lean_fragment": "private def crimDysonRank : crimPosition → ℕ\n  | [] => 0\n  | a :: xs => Nat.dist (List.length (a :: xs)) a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "“Every P-position is of even rank.”",
+      "id": "even-rank-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p : crimPosition,\n    crimPositivePartition p →\n      crimGrundy p = 0 → Even (crimDysonRank p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-505d63ce75b8ea8070a3b3e61dd438c28d99d2dc",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal implication from Sprague–Grundy value zero to even absolute Dyson rank, using a cell-count recursion for row and column deletion.",
+      "credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc propose Conjecture 1 in arXiv:2606.16828v1, §5, p. 17. The evaluator is adapted from TrureTuring, whose four-part classification also gives the corresponding special case.",
+      "motivation": "A parity restriction would identify all odd-rank nonempty partitions as winning in normal-play CRIM. The paper relates this to the positions left undecided by its classifications.",
+      "statement": "For every nonempty integer partition $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$ with $\\lambda_1\\ge\\cdots\\ge\\lambda_r\\ge 1$, if $\\lambda$ is a losing position in CRIM, then its Dyson rank $|r-\\lambda_1|$ is even.",
+      "title": "Every losing CRIM position has even Dyson rank (Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "冻结目标以每步减少的格数定义 Sprague–Grundy 递归，并把所有非空分拆的零 Grundy 值推出绝对 Dyson 秩为偶数写成命题。",
+      "credit": "Ina Bašić、Eric Gottlieb 与 Matjaž Krnc 在 arXiv:2606.16828v1 第 5 节第 17 页提出猜想 1。着法求值器改写自 TrureTuring，其四项分拆分类也给出这一特例。",
+      "motivation": "若猜想成立，任何奇秩的非空整数分拆在正常玩法 CRIM 中都是必胜局面，可判定论文中若干分类尚未覆盖的局面。",
+      "statement": "对任意非空整数分拆 $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$，其中 $\\lambda_1\\ge\\cdots\\ge\\lambda_r\\ge 1$，若 $\\lambda$ 是 CRIM 的必败局面，则它的 Dyson 秩 $|r-\\lambda_1|$ 为偶数。",
+      "title": "CRIM 必败局面的 Dyson 秩为偶数（猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071127-90DF-CrimConjectureOneEvenRank",
+  "review_scope": {
+    "boundary_cases": "The paper’s rank formula uses a first part. The theorem uses nonempty input, while the evaluator includes the empty terminal follower with value zero. The rank of a nonempty partition may be zero and is then even.",
+    "correspondence": {
+      "conclusion": "The absolute difference of the number of rows and the first part is even. Section 5 gives odd staircases as counterexamples to the converse.",
+      "correspondence": "The list guard gives precisely the stated partitions. Row deletion and deletion by double conjugation determine the moves, mex gives the normal-play value, and Nat.dist computes the absolute difference for the evenness test.",
+      "definitions": "Section 2.1 defines a partition by its positive nonincreasing parts and rank by the absolute row-count and first-part difference. Sections 2.3 and 3 specify normal play and the row or column deletions.",
+      "hypotheses": "The input is any nonempty positive nonincreasing integer partition. Its normal-play CRIM Sprague–Grundy value is zero.",
+      "reviewer": "site-review-oZzpsAJ3KYdlQeMQm8elML-FbAOeN6C1zncQza523wU",
+      "scope": "Conjecture 1 ranges over all positive sizes and all part counts. Question 1 on p. 17 asks for a classification with exactly four parts, and Question 2 on p. 18 asks for Sprague–Grundy values of few-part partitions.",
+      "source_statement": "Bašić, Gottlieb and Krnc, arXiv:2606.16828v1, §5, printed and PDF p. 17, Conjecture 1 reads “Every P-position is of even rank.”"
+    },
+    "dependencies": "The target imports Mathlib and uses its lists, finite sets, natural distance, parity and well-founded recursion. The local move-decrease argument justifies recursion. The four-part upstream classification gives a scoped consequence of independent interest.",
+    "domains": "A list of natural numbers encodes the rows in order. Positivity and Pairwise with the later entry at most the earlier entry give precisely nonincreasing positive integer parts. The length and the head give the two rank parameters.",
+    "nonvacuity": "The partition [2, 2] meets the guard and is losing by Proposition 10 on pp. 8–9. Deleting one row or column leaves a single row or a single column, both winning, so the losing premise has a nonempty instance.",
+    "preparer": "site-publication-505d63ce75b8ea8070a3b3e61dd438c28d99d2dc",
+    "reviewer": "site-review-oZzpsAJ3KYdlQeMQm8elML-FbAOeN6C1zncQza523wU",
+    "source_sha256": "1faed28c73de65e76333c918700f2b8cba2b39279365f514b92311262ad8cdcb",
+    "target_digest": "840dc48e41a7befa9543b90da146843d95663bde5ad86a29f77dad142df63105"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ina Bašić",
+      "Eric Gottlieb",
+      "Matjaž Krnc"
+    ],
+    "locator": "§5, Conjecture 1, printed and PDF p. 17. “Every P-position is of even rank.”",
+    "path": "README.md",
+    "prior_credit": "Bašić, Gottlieb and Krnc pose the conjecture in §5. They report the necessary condition for partitions of size at most $50$ and for several families. The later TrureTuring classification of positions with exactly four parts implies the condition on that domain because its losing positions have even $\\lambda_1$ and $r=4$.",
+    "revision": "505d63ce75b8ea8070a3b3e61dd438c28d99d2dc",
+    "sha256": "1faed28c73de65e76333c918700f2b8cba2b39279365f514b92311262ad8cdcb"
+  },
+  "source_digest": "1faed28c73de65e76333c918700f2b8cba2b39279365f514b92311262ad8cdcb",
+  "sources": {
+    "README.md": {
+      "sha256": "1faed28c73de65e76333c918700f2b8cba2b39279365f514b92311262ad8cdcb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- CRIM evaluator adapted from TrureTuring, Apache-2.0.\n-- D5/S0/Certificates/Games/CrimGrundyRefutation.lean at 1161e97e2525bf5f234321685d4420c8c52f30a4, lines 46–158.\n\n/-- Row lengths. -/\nprivate abbrev crimPosition := List ℕ\n\n/-- Remove any positive row, preserving the order of all remaining rows. -/\nprivate def crimRowMoves (p : crimPosition) : List crimPosition :=\n  List.rec [] (fun n tail rest => (if n = 0 then [] else [tail]) ++ rest.map (n :: ·)) p\n\n/-- Number of cells in column j, with columns numbered from zero. -/\nprivate def crimHeight (p : crimPosition) : ℕ → ℕ :=\n  List.rec (fun _ => 0) (fun n _ rest j => (if j < n then 1 else 0) + rest j) p\n\n/-- Conjugation lists the positive column heights in increasing column order. -/\nprivate def crimConjugate (p : crimPosition) : crimPosition :=\n  ((List.range p.sum).map (crimHeight p)).filter (· != 0)\n\n/-- Row deletion and column deletion by conjugating before and after a row deletion. -/\nprivate def crimMoves (p : crimPosition) : List crimPosition :=\n  crimRowMoves p ++ (crimRowMoves (crimConjugate p)).map crimConjugate\n\nprivate def crimRowDecreases (p q : crimPosition) (h : q ∈ crimRowMoves p) : q.sum < p.sum := by\n  induction p generalizing q with\n  | nil => simp [crimRowMoves] at h\n  | cons n p ih =>\n    simp only [crimRowMoves, List.mem_append, List.mem_map] at h\n    rcases h with h | ⟨s, hs, rfl⟩\n    · split_ifs at h with hn\n      · simp at h\n      · simp only [List.mem_singleton] at h\n        subst q\n        simp only [List.sum_cons]\n        omega\n    · simpa using Nat.add_lt_add_left (ih s hs) n\n\nprivate def crimSumIndicator (w n : ℕ) (h : n ≤ w) :\n    ((List.range w).map (fun j => if j < n then 1 else 0)).sum = n := by\n  induction w with\n  | zero =>\n    have : n = 0 := by omega\n    subst n\n    simp\n  | succ w ih =>\n    rw [List.range_succ, List.map_append, List.sum_append]\n    simp only [List.map_singleton, List.sum_singleton]\n    by_cases hn : n ≤ w\n    · rw [ih hn, if_neg (by omega)]\n      omega\n    · have : n = w + 1 := by omega\n      subst n\n      have he : ((List.range w).map (fun j => if j < w + 1 then 1 else 0)) =\n          (List.range w).map (fun _ => 1) := by\n        apply List.map_congr_left\n        intro j hj\n        simp only [List.mem_range] at hj\n        simp [show j < w + 1 by omega]\n      rw [he]\n      simp\n\nprivate def crimSumHeights (p : crimPosition) (w : ℕ) (h : ∀ n ∈ p, n ≤ w) :\n    ((List.range w).map (crimHeight p)).sum = p.sum := by\n  induction p with\n  | nil => simp [crimHeight]\n  | cons n p ih =>\n    change ((List.range w).map (fun j => (if j < n then 1 else 0) + crimHeight p j)).sum =\n      n + p.sum\n    rw [List.sum_map_add, crimSumIndicator w n (h n (by simp)),\n      ih (fun x hx => h x (by simp [hx]))]\n\nprivate def crimSumNonzero (p : crimPosition) : (p.filter (· != 0)).sum = p.sum := by\n  induction p with\n  | nil => rfl\n  | cons n p ih =>\n    by_cases hn : n = 0 <;> simp [hn, ih]\n\nprivate def crimConjugateSum (p : crimPosition) : (crimConjugate p).sum = p.sum := by\n  rw [crimConjugate, crimSumNonzero]\n  exact crimSumHeights p p.sum (fun n hn => List.single_le_sum (fun x _ => Nat.zero_le x) n hn)\n\nprivate def crimMoveDecreases (p q : crimPosition) (h : q ∈ crimMoves p) : q.sum < p.sum := by\n  simp only [crimMoves, List.mem_append, List.mem_map] at h\n  rcases h with h | ⟨s, hs, rfl⟩\n  · exact crimRowDecreases p q h\n  · simpa [crimConjugateSum] using crimRowDecreases (crimConjugate p) s hs\n\nprivate def crimMissingNonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\n/-- Least natural number absent from a finite set, using Mathlib finite minima. -/\nprivate def crimMex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (crimMissingNonempty s)\n\n/-- Sprague–Grundy evaluation by well-founded recursion on the total cell count. -/\nprivate def crimGrundy : crimPosition → ℕ :=\n  (measure List.sum).wf.fix fun p rec =>\n    crimMex ((crimMoves p).attach.map\n      (fun q => rec q.val (crimMoveDecreases p q.val q.property))).toFinset\n\n/-- Nonempty integer partitions, represented by positive nonincreasing row lengths. -/\nprivate def crimPositivePartition (p : crimPosition) : Prop :=\n  p ≠ [] ∧ (∀ n ∈ p, 1 ≤ n) ∧ p.Pairwise (fun a b => b ≤ a)\n\n/-- Dyson's rank |r - λ₁| on nonempty partitions, extended by zero at the empty list. -/\nprivate def crimDysonRank : crimPosition → ℕ\n  | [] => 0\n  | a :: xs => Nat.dist (List.length (a :: xs)) a\n\n/-- Bašić, Gottlieb and Krnc, arXiv:2606.16828v1, §5, Conjecture 1 (p. 17). -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : crimPosition,\n    crimPositivePartition p →\n      crimGrundy p = 0 → Even (crimDysonRank p)\n",
+    "state": "preparing",
+    "target_digest": "840dc48e41a7befa9543b90da146843d95663bde5ad86a29f77dad142df63105"
+  },
+  "target_id": "proposition"
+}
